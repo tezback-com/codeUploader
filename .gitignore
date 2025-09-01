@@ -1,0 +1,25 @@
+# Compiled binary
+codeUploader
+api
+
+# macOS system files
+.DS_Store
+
+# Hash files (project-specific)
+*_hash_*.json
+
+# Keep application config files
+!config.json
+!project_dirs.json
+
+# Temporary files
+*.tmp
+*.bak
+*~
+*.swp
+*.swo
+
+.project_dirs.json
+
+config.json
+project_dirs.json
