@@ -30,17 +30,22 @@ func checkAndRequestKey(w fyne.Window, status *widget.Label, onSuccess func()) {
 
 	entry := widget.NewEntry()
 	entry.SetPlaceHolder("Enter API Key")
+
+	// Create the dialog first so we can reference it
+	d := dialog.NewCustom("API Key Required", "Quit", container.NewVBox(entry), w)
+
 	entry.OnChanged = func(s string) {
 		if validateKey(s) {
 			apiKey = s
 			keyring.Set(keyringService, keyringUser, s)
 			status.SetText("API Key saved and validated.")
 			w.Content().Refresh()
+			d.Hide() // Close the dialog when key is validated
 			onSuccess()
 		} else {
 			status.SetText("Invalid API Key.")
 		}
 	}
 
-	dialog.ShowCustom("API Key Required", "Quit", container.NewVBox(entry), w)
+	d.Show()
 }

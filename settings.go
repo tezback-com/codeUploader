@@ -25,18 +25,22 @@ func showSettingsDialog(w fyne.Window, status *widget.Label) {
 		urlEntry,
 	)
 
+	// Declare dialog variable first
+	var d *dialog.CustomDialog
+
 	saveBtn := widget.NewButton("Save", func() {
 		apiKey = apiEntry.Text
 		appConfig.BaseURL = urlEntry.Text
 		_ = keyring.Set(keyringService, keyringUser, apiKey)
 		saveAppConfig()
 		status.SetText("Settings updated.")
+		d.Hide() // Close the dialog after saving
 	})
 
 	content := container.NewVBox(form, saveBtn)
 
-	// Create the custom dialog
-	d := dialog.NewCustom("Settings", "Close", content, w)
+	// Create the custom dialog with content
+	d = dialog.NewCustom("Settings", "Close", content, w)
 
 	// Set the minimum size to make it wider
 	d.Resize(fyne.NewSize(400, 200)) // Adjust width and height as needed

@@ -33,7 +33,7 @@ type FileChangeDetail struct {
 	Details    []string // Function names or line details
 }
 
-var appConfig = AppConfig{BaseURL: "http://localhost:8080"}
+var appConfig = AppConfig{BaseURL: "https://api.tezback.com"}
 
 var localDiskHashes map[string]map[string]string
 
